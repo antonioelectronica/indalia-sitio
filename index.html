@@ -743,9 +743,9 @@ img{ max-width:100%; height:auto; }
   background:var(--cian); margin-right:.55rem; vertical-align:.09em;
 }
 .proyecto-estado + .card-cta{ margin-top:.4rem; padding-top:.4rem; }
-/* Tarjeta sin foto: plano dibujado en línea sobre marino */
-.proyecto-ilus{ display:grid; place-items:center; background:var(--navy); color:var(--cian-claro); }
-.proyecto-ilus svg{ width:78%; height:auto; }
+/* Tarjeta con plano en vez de foto: fondo blanco y sin recorte, para que se vea entero */
+.proyecto-plano{ background:#fff; }
+.proyecto-plano img{ object-fit:contain; }
 
 /* =================================================================
    EL RETO · el problema del cliente, antes de hablar de nosotros
@@ -1820,7 +1820,7 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
         <div class="card-media">
           <img src="img/proyecto-taller-adra.jpg" alt="Modelo 3D de la nave con el taller implantado: elevadores de vehículos, altillo de oficina con escalera metálica y muro de bloque al fondo" width="1200" height="675" loading="lazy" decoding="async">
         </div>
-        <p class="proyecto-meta">Adra · 2026</p>
+        <p class="proyecto-meta">Adra, 2026</p>
         <h3>Proyecto técnico de un taller mecánico en el puerto</h3>
         <p>Implantación de un taller de reparación de vehículos, con reparación de motores náuticos como actividad complementaria, en una nave del puerto de Adra. Es la documentación técnica de la solicitud de concesión ante la autoridad portuaria.</p>
         <ul>
@@ -1835,7 +1835,7 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
         <div class="card-media">
           <img src="img/proyecto-muro-ei120.jpg" alt="Modelo 3D del muro de bloque de hormigón que separa las dos naves, con la escalera metálica del altillo en primer plano" width="1200" height="675" loading="lazy" decoding="async">
         </div>
-        <p class="proyecto-meta">Adra · 2026</p>
+        <p class="proyecto-meta">Adra, 2026</p>
         <h3>Muro cortafuegos EI 120 entre dos naves</h3>
         <p>Documento complementario del mismo expediente. Define el muro que separa la nave del taller de la contigua, con una resistencia al fuego EI 120: dos horas de integridad y aislamiento térmico frente a un incendio.</p>
         <ul>
@@ -1847,11 +1847,12 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
       </article>
 
       <article class="card reveal">
-        <!-- Sin foto del local por decisión de Antonio (30/11/2026): dibujo genérico de un plano -->
-        <div class="card-media proyecto-ilus" aria-hidden="true">
-          <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M70 30 H250 V150 H70 Z"/><path d="M70 95 H140 V150"/><path d="M140 112 V95"/><path d="M190 30 V70 H250"/><path d="M190 52 V70"/><path d="M140 125 A14 14 0 0 1 154 111" stroke-dasharray="3 4"/><path d="M110 150 V146 M126 150 V146"/><path d="M70 20 H250 M70 16 V24 M250 16 V24" stroke-width="1.4"/><path d="M260 30 H264 M260 150 H264 M262 30 V150" stroke-width="1.4"/><rect x="165" y="105" width="50" height="24"/><circle cx="105" cy="62" r="9"/></svg>
+        <!-- Sin fotos del local por decisión de Antonio (30/11/2026). Es el plano de planta real,
+             recortado SIN título, cajetín, logotipo ni tabla de datos del cliente, y girado 90°. -->
+        <div class="card-media proyecto-plano">
+          <img src="img/proyecto-oficina-plano.jpg" alt="Plano de planta de la oficina, con la zona de trabajo, la sala de reuniones, el aseo, las cotas y el recorrido de evacuación" width="1200" height="675" loading="lazy" decoding="async">
         </div>
-        <p class="proyecto-meta">El Ejido · 2026</p>
+        <p class="proyecto-meta">El Ejido, 2026</p>
         <h3>Certificado de seguridad y solidez para una oficina</h3>
         <p>El Ayuntamiento pidió completar la declaración responsable de actividad de una oficina en un edificio de oficinas. Visitamos el local, lo medimos y preparamos la documentación técnica que faltaba.</p>
         <ul>
@@ -1913,7 +1914,7 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
     <div class="id-grid">
 
       <div class="id-texto reveal reveal-izq">
-        <span class="kicker">Investigación propia · ENTOMIRA</span>
+        <span class="kicker">Investigación propia: ENTOMIRA</span>
         <h2>ENTOMIRA: visión artificial contra las plagas del invernadero</h2>
         <p>Aparte de los encargos, mantenemos una investigación propia en marcha. La actual es <strong>ENTOMIRA</strong>, un sistema de visión artificial para el control de plagas en cultivo protegido: un nodo autónomo diseñado para fotografiar la trampa, analizar la imagen y avisar de lo que ha entrado.</p>
         <p>Todavía no es un producto a la venta. Es el banco de pruebas donde medimos hasta dónde llega cada técnica antes de proponérsela a un cliente, y de donde salen las respuestas incómodas: qué precisión se sostiene fuera del laboratorio, qué aguanta un verano de invernadero y qué cuesta de verdad mantener un equipo funcionando en campo.</p>
@@ -2022,7 +2023,7 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
               <h3>Antonio José González</h3>
             </div>
           </div>
-          <p class="titulo">Ingeniero en Electrónica y Automatización · Robótica e I+D</p>
+          <p class="titulo">Ingeniero en Electrónica y Automatización.<br>Robótica e I+D</p>
           <p class="area">
             Diseña la electrónica que da vida a robots y máquinas, y lleva la
             inteligencia artificial a proyectos reales. Del primer PCB al sistema
@@ -2045,7 +2046,7 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
               <h3>Ana Gómez Espinosa</h3>
             </div>
           </div>
-          <p class="titulo">Ingeniera Industrial superior · Proyectos e instalaciones</p>
+          <p class="titulo">Ingeniera Industrial superior.<br>Proyectos e instalaciones</p>
           <p class="area">
             Saca adelante proyectos industriales de principio a fin, curtida en uno de
             los sectores más exigentes: el hortofrutícola. Soluciones que funcionan en
@@ -2101,7 +2102,7 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
         </div>
         <div class="contact-item">
           <div class="ci-icon"><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 0a256 256 0 1 1 0 512A256 256 0 1 1 256 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg></div>
-          <div><small>Horario</small><span>Lun – Vie · 9:00 a 18:00</span></div>
+          <div><small>Horario</small><span>De lunes a viernes, de 9:00 a 18:00</span></div>
         </div>
       </div>
 
@@ -2172,8 +2173,8 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
         </a>
         <p>Estudio técnico de ingeniería. Un equipo cualificado para todo tu proyecto: del ámbito industrial al desarrollo electrónico y la fabricación.</p>
         <div class="socials">
-          <a href="https://www.linkedin.com/in/antojosegon/" target="_blank" rel="noopener" aria-label="LinkedIn · perfil de ingeniería electrónica"><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M100.3 448L7.4 448 7.4 148.9l92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7L251.2 448l-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3L447.9 448z"/></svg></a>
-          <a href="https://www.linkedin.com/in/ana-g%C3%B3mez-espinosa-4275841ba/" target="_blank" rel="noopener" aria-label="LinkedIn · perfil de ingeniería mecánica"><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M100.3 448L7.4 448 7.4 148.9l92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7L251.2 448l-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3L447.9 448z"/></svg></a>
+          <a href="https://www.linkedin.com/in/antojosegon/" target="_blank" rel="noopener" aria-label="LinkedIn, perfil de ingeniería electrónica"><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M100.3 448L7.4 448 7.4 148.9l92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7L251.2 448l-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3L447.9 448z"/></svg></a>
+          <a href="https://www.linkedin.com/in/ana-g%C3%B3mez-espinosa-4275841ba/" target="_blank" rel="noopener" aria-label="LinkedIn, perfil de ingeniería mecánica"><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M100.3 448L7.4 448 7.4 148.9l92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7L251.2 448l-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3L447.9 448z"/></svg></a>
         </div>
       </div>
 
@@ -2204,7 +2205,7 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
 
     <div class="footer-bottom">
       <span>© 2026 Indalia Ingeniería Industrial. Todos los derechos reservados.</span>
-      <span><a href="tel:+34641410240">641 41 02 40</a> · <a href="tel:+34621219328">621 21 93 28</a> · Toda la provincia de Almería</span>
+      <span><a href="tel:+34641410240">641 41 02 40</a>&emsp;<a href="tel:+34621219328">621 21 93 28</a>&emsp;Toda la provincia de Almería</span>
     </div>
   </div>
 </footer>
