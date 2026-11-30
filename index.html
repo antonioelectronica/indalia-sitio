@@ -426,6 +426,14 @@ nav ul.menu a::after{
 }
 nav ul.menu a:hover{ color:var(--navy); }
 nav ul.menu a:hover::after{ transform:scaleX(1); }
+/* Con seis enlaces (se añadió «Proyectos» el 30/11/2026) la cabecera no cabe
+   holgada (el contenedor tiene ancho máximo) y los teléfonos se pegaban al
+   botón: se estrecha el relleno lateral de los enlaces en escritorio. */
+@media (min-width:1201px){
+  nav ul.menu{ gap:.1rem; }
+  nav ul.menu a{ padding-inline:.5rem; }
+  nav ul.menu a::after{ left:.5rem; right:.5rem; }
+}
 
 .nav-actions{ display:flex; align-items:center; gap:.8rem; flex-shrink:0; }
 .nav-actions .btn{ padding:.8rem 1.3rem; }
@@ -526,6 +534,9 @@ img{ max-width:100%; height:auto; }
   margin-bottom:1.6rem;
 }
 .hero h1 em{ font-style:italic; color:var(--steel); }
+/* La etiqueta va dentro del H1 para que Google lea «Ingeniería industrial en Almería» */
+.hero h1 .kicker{ display:flex; width:fit-content; line-height:1.4; }
+.hero h1 .lema{ display:block; }
 .hero p.lead{
   font-size:clamp(1rem, 1.15vw, 1.1rem);
   color:var(--slate-soft);
@@ -714,6 +725,27 @@ img{ max-width:100%; height:auto; }
 .tramite{ display:flex; flex-direction:column; }
 .tramite > .mas{ margin-top:auto; }
 .sr{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+/* =================================================================
+   PROYECTOS · trabajos reales, sin nombre de cliente (decisión 30/11/2026)
+   Reutiliza .services-grid y .card; solo añade la línea de lugar y el estado.
+   ================================================================= */
+.proyecto-meta{
+  font-size:.74rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--cian-txt); margin-bottom:.6rem;
+}
+.proyecto-estado{
+  margin-top:auto; padding-top:1.5rem;
+  font-size:.88rem; font-weight:600; color:var(--navy);
+}
+.proyecto-estado::before{
+  content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
+  background:var(--cian); margin-right:.55rem; vertical-align:.09em;
+}
+.proyecto-estado + .card-cta{ margin-top:.4rem; padding-top:.4rem; }
+/* Tarjeta sin foto: plano dibujado en línea sobre marino */
+.proyecto-ilus{ display:grid; place-items:center; background:var(--navy); color:var(--cian-claro); }
+.proyecto-ilus svg{ width:78%; height:auto; }
 
 /* =================================================================
    EL RETO · el problema del cliente, antes de hablar de nosotros
@@ -1430,6 +1462,7 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
       <ul class="menu" id="menu">
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#sectores">Sectores</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
         <li><a href="#proceso">Proceso</a></li>
         <li><a href="#nosotros">Nosotros</a></li>
         <li><a href="#contacto">Contacto</a></li>
@@ -1457,8 +1490,7 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
 
     <!-- Texto -->
     <div class="hero-copy reveal reveal-izq">
-      <span class="kicker">Ingeniería Industrial · Industria 4.0</span>
-      <h1>Un equipo de ingeniería<br><em>para todo tu proyecto</em></h1>
+      <h1><span class="kicker">Ingeniería industrial en Almería</span> <span class="lema">Un equipo de ingeniería<br><em>para todo tu proyecto</em></span></h1>
       <p class="lead">
         Somos un equipo técnico que lleva los proyectos e instalaciones industriales
         de siempre, y va más allá: diseño de PCBs, impresión 3D, sistemas embebidos y
@@ -1764,6 +1796,72 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
         <h3>Producto y prototipo</h3>
         <p>De la idea a la pieza: electrónica a medida, firmware, impresión 3D y las series cortas que nadie quiere fabricar.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================
+     PROYECTOS · trabajos reales (añadido el 30/11/2026)
+     Sin nombre de cliente, dirección ni n.º de expediente: decisión de Antonio.
+     Imágenes: modelo 3D del proyecto de Adra y foto de la oficina de El Ejido
+     (la que no muestra el logotipo del cliente).
+==================================================================== -->
+<section class="section" id="proyectos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Proyectos</span>
+      <h2>Trabajos recientes</h2>
+      <p>Tres encargos de 2026, contados sin el nombre del cliente. Si quieres ver cómo resolvimos algo parecido a lo tuyo, pregúntanos.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="img/proyecto-taller-adra.jpg" alt="Modelo 3D de la nave con el taller implantado: elevadores de vehículos, altillo de oficina con escalera metálica y muro de bloque al fondo" width="1200" height="675" loading="lazy" decoding="async">
+        </div>
+        <p class="proyecto-meta">Adra · 2026</p>
+        <h3>Proyecto técnico de un taller mecánico en el puerto</h3>
+        <p>Implantación de un taller de reparación de vehículos, con reparación de motores náuticos como actividad complementaria, en una nave del puerto de Adra. Es la documentación técnica de la solicitud de concesión ante la autoridad portuaria.</p>
+        <ul>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Memoria y anejos, planos, pliego y presupuesto</li>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Estudio económico de la explotación</li>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Modelo 3D de la nave para revisar la implantación</li>
+        </ul>
+        <p class="proyecto-estado">Presentado en noviembre de 2026</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="img/proyecto-muro-ei120.jpg" alt="Modelo 3D del muro de bloque de hormigón que separa las dos naves, con la escalera metálica del altillo en primer plano" width="1200" height="675" loading="lazy" decoding="async">
+        </div>
+        <p class="proyecto-meta">Adra · 2026</p>
+        <h3>Muro cortafuegos EI 120 entre dos naves</h3>
+        <p>Documento complementario del mismo expediente. Define el muro que separa la nave del taller de la contigua, con una resistencia al fuego EI 120: dos horas de integridad y aislamiento térmico frente a un incendio.</p>
+        <ul>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Solución constructiva del muro</li>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Plano propio del muro</li>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Presentado junto al proyecto del taller</li>
+        </ul>
+        <p class="proyecto-estado">Presentado en noviembre de 2026</p>
+      </article>
+
+      <article class="card reveal">
+        <!-- Sin foto del local por decisión de Antonio (30/11/2026): dibujo genérico de un plano -->
+        <div class="card-media proyecto-ilus" aria-hidden="true">
+          <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M70 30 H250 V150 H70 Z"/><path d="M70 95 H140 V150"/><path d="M140 112 V95"/><path d="M190 30 V70 H250"/><path d="M190 52 V70"/><path d="M140 125 A14 14 0 0 1 154 111" stroke-dasharray="3 4"/><path d="M110 150 V146 M126 150 V146"/><path d="M70 20 H250 M70 16 V24 M250 16 V24" stroke-width="1.4"/><path d="M260 30 H264 M260 150 H264 M262 30 V150" stroke-width="1.4"/><rect x="165" y="105" width="50" height="24"/><circle cx="105" cy="62" r="9"/></svg>
+        </div>
+        <p class="proyecto-meta">El Ejido · 2026</p>
+        <h3>Certificado de seguridad y solidez para una oficina</h3>
+        <p>El Ayuntamiento pidió completar la declaración responsable de actividad de una oficina en un edificio de oficinas. Visitamos el local, lo medimos y preparamos la documentación técnica que faltaba.</p>
+        <ul>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Certificado de seguridad y solidez, con incendios y accesibilidad</li>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Planos de situación y de planta, levantados en el local</li>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Declaración responsable del técnico competente</li>
+        </ul>
+        <p class="proyecto-estado">Entregado en noviembre de 2026</p>
+      </article>
+
     </div>
   </div>
 </section>
