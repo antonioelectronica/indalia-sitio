@@ -969,111 +969,6 @@ html:not(.anim) .paso:first-child::before{ background:var(--cian); border-color:
 }
 
 /* =================================================================
-   I+D · línea de investigación propia
-   ================================================================= */
-.id-grid{
-  display:grid; grid-template-columns:1.05fr .95fr;
-  gap:clamp(2.6rem, 5vw, 4.6rem); align-items:start;
-}
-.id-texto{ min-width:0; }
-.id-texto h2{
-  font-size:clamp(1.9rem, 3.4vw, 2.7rem); line-height:1.16; font-weight:500;
-  margin-bottom:1.3rem;
-}
-.id-texto p{ color:var(--slate-soft); margin-bottom:1.1rem; }
-.id-texto .card-cta{ margin-top:.9rem; padding-top:0; }
-.id-texto .mas{ margin-right:1.4rem; }
-/* La foto de detecciones tiene una franja negra arriba: se encuadra la placa amarilla */
-.id-lamina img{ object-position:50% 75%; }
-
-/* --- Carrusel de ENTOMIRA ---------------------------------------------
-   Sin JS: tira horizontal con scroll-snap que se desliza a mano.
-   Con JS (.con-js): aparecen flechas y contador. Nunca avanza solo. */
-.carrusel{ position:relative; min-width:0; }
-.carrusel-pista{
-  display:flex; overflow-x:auto; scroll-snap-type:x mandatory;
-  scroll-behavior:smooth; overscroll-behavior-x:contain;
-  border-radius:var(--radio); scrollbar-width:none;
-}
-.carrusel-pista::-webkit-scrollbar{ display:none; }
-.carrusel-pista:focus-visible{ outline:2px solid var(--cian); outline-offset:3px; }
-.carrusel-diapo{ flex:0 0 100%; scroll-snap-align:start; }
-/* Diapositivas casi cuadradas: la foto del invernadero es vertical y en 16:9 se perdía el aparato */
-.carrusel .id-lamina.carrusel-diapo img{ aspect-ratio:1 / 1; }   /* gana a «.id-lamina img», que va después */
-.carrusel .id-lamina.carrusel-diapo.invernadero img{ object-position:50% 46%; }
-.carrusel-controles{ display:none; align-items:center; justify-content:flex-end; gap:.8rem; margin-top:.7rem; }
-.carrusel.con-js .carrusel-controles{ display:flex; }
-.carrusel-cuenta{ font-size:.85rem; font-weight:600; color:var(--slate-soft); min-width:3.2em; text-align:center; font-variant-numeric:tabular-nums; }
-.carrusel-btn{
-  width:2.6rem; height:2.6rem; display:grid; place-items:center; cursor:pointer;
-  background:var(--paper); border:1.5px solid var(--navy); border-radius:var(--radio);
-  color:var(--navy); transition:background var(--t), color var(--t);
-}
-.carrusel-btn::before{
-  content:""; width:8px; height:8px; border-top:2px solid currentColor; border-right:2px solid currentColor;
-  transform:rotate(45deg); margin-right:3px;
-}
-.carrusel-btn[data-dir="-1"]::before{ transform:rotate(-135deg); margin:0 0 0 3px; }
-.carrusel-btn:hover, .carrusel-btn:focus-visible{ background:var(--navy); color:#fff; }
-.carrusel-btn:focus-visible{ outline:2px solid var(--cian); outline-offset:3px; }
-.carrusel-btn:disabled{ opacity:.35; cursor:default; background:var(--paper); color:var(--navy); }
-@media (prefers-reduced-motion:reduce){ .carrusel-pista{ scroll-behavior:auto; } }
-
-.ficha{
-  background:var(--paper-3); border:1px solid var(--line);
-  border-radius:var(--radio); padding:1.7rem;
-  min-width:0;
-}
-.ficha-datos{ margin:0; }
-.ficha-fila{
-  display:grid; grid-template-columns:7.2rem 1fr; gap:.15rem 1.2rem;
-  padding-block:.85rem; border-top:1px solid var(--line);
-}
-/* El recuadro no lleva encabezado: la primera fila abre limpia */
-.ficha-fila:first-child{ border-top:0; padding-top:0; }
-.ficha-fila dt{
-  font-size:.77rem; font-weight:600; color:var(--steel);
-  letter-spacing:.02em; padding-top:.18rem; min-width:0;
-}
-.ficha-fila dd{
-  margin:0; font-size:.92rem; line-height:1.55; color:var(--slate); min-width:0;
-}
-/* El estado real del proyecto es el dato que importa: se marca */
-.ficha-fila.estado dd{ color:var(--navy); font-weight:600; }
-.ficha-fila.estado dd::before{
-  content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
-  background:var(--cian); margin-right:.55rem; vertical-align:.09em;
-}
-
-/* La columna derecha: el paisaje encima, los datos debajo */
-.id-col{ display:grid; gap:1.3rem; align-content:start; min-width:0; }
-.id-lamina{
-  position:relative; margin:0;
-  border-radius:var(--radio); overflow:hidden;
-  background:var(--paper-3);
-}
-.id-lamina video,
-.id-lamina img{
-  display:block; width:100%; height:auto; max-width:100%;
-  aspect-ratio:16 / 9; object-fit:cover;
-}
-.id-lamina figcaption{
-  position:absolute; left:0; right:0; bottom:0;
-  padding:2.2rem 1.1rem .8rem;
-  font-family:'Archivo',sans-serif; font-size:.76rem; letter-spacing:.02em;
-  color:rgba(255,255,255,.9);
-  background:linear-gradient(to top, rgba(15,30,58,.75), rgba(15,30,58,0));
-}
-
-@media (max-width:900px){
-  .id-grid{ grid-template-columns:1fr; }
-}
-@media (max-width:420px){
-  .ficha-fila{ grid-template-columns:1fr; gap:.25rem; }
-  .ficha-fila dt{ padding-top:0; }
-}
-
-/* =================================================================
    CTA INTERMEDIO · único bloque azul marino (elegante)
    ================================================================= */
 .cta{ background:var(--navy); }
@@ -1253,30 +1148,19 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
 .services-grid .card:nth-child(1){ --n:0; }
 .services-grid .card:nth-child(2){ --n:1; }
 .services-grid .card:nth-child(3){ --n:2; }
+/* Segunda fila de Proyectos: vuelve a empezar la cadena */
+.services-grid .card:nth-child(4){ --n:0; }
+.services-grid .card:nth-child(5){ --n:1; }
+.services-grid .card:nth-child(6){ --n:2; }
 .anim .services-grid .card.reveal{ transition-delay:calc(var(--n,0) * 130ms); }
-
-/* --- Las filas de la ficha de I+D se asientan una tras otra.
-       Cuelgan de .id-col, que lleva .reveal y por tanto la red de los 3 s. --- */
-.ficha-fila:nth-child(1){ --f:0; } .ficha-fila:nth-child(2){ --f:1; }
-.ficha-fila:nth-child(3){ --f:2; } .ficha-fila:nth-child(4){ --f:3; }
-.ficha-fila:nth-child(5){ --f:4; } .ficha-fila:nth-child(6){ --f:5; }
-.anim .id-col:not(.in) .ficha-fila{ opacity:0; }
-.anim .id-col.in .ficha-fila{
-  animation:asentar .5s cubic-bezier(.22,1,.36,1) both;
-  animation-delay:calc(.2s + var(--f,0) * 80ms);
-}
-@keyframes asentar{ from{ opacity:0; transform:translateY(9px); } to{ opacity:1; transform:none; } }
 
 /* --- Salidas de emergencia --- */
 @media print{
   .avance{ display:none !important; }
-  .anim .id-col .ficha-fila{ opacity:1 !important; transform:none !important; animation:none !important; }
   .anim .reveal .kicker::before{ width:30px !important; transition:none !important; }
 }
 @media (prefers-reduced-motion:reduce){
   .avance{ display:none; }
-  .anim .id-col .ficha-fila,
-  .anim .id-col:not(.in) .ficha-fila{ opacity:1; transform:none; animation:none; }
   .anim .reveal .kicker::before{ width:30px; transition:none; }
   .anim .services-grid .card.reveal{ transition-delay:0s; }
 }
@@ -1319,10 +1203,6 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
 .sector:hover::after{ width:4px; }
 .sector-ilus{ transition:opacity .5s ease, transform .6s cubic-bezier(.22,1,.36,1); }
 .sector:hover .sector-ilus{ opacity:1; transform:translateX(4px); }
-
-/* --- Las filas de la ficha de I+D se marcan al pasar por encima --- */
-.ficha-fila{ transition:background .35s ease; margin-inline:-.6rem; padding-inline:.6rem; }
-.ficha-fila:hover{ background:rgba(12,147,177,.07); }
 
 /* --- Los enlaces del pie se subrayan trazándose --- */
 .footer-cols a{ position:relative; }
@@ -1807,14 +1687,29 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
     <div class="section-head reveal">
       <span class="kicker">Proyectos</span>
       <h2>Trabajos recientes</h2>
-      <p>Tres encargos de 2026, contados sin el nombre del cliente. Si quieres ver cómo resolvimos algo parecido a lo tuyo, pregúntanos.</p>
+      <p>Trabajos de 2026, contados sin el nombre del cliente. Si quieres ver cómo resolvimos algo parecido a lo tuyo, pregúntanos.</p>
     </div>
 
     <div class="services-grid">
 
       <article class="card reveal">
+        <div class="card-media proyecto-plano">
+          <img src="img/proyecto-planta-cable.jpg" alt="Plano de distribución en planta de la nave de cable: líneas de trefilado, trenzado, aislamiento y cubierta, almacenes, dos pasillos y oficinas" width="1200" height="675" loading="lazy" decoding="async">
+        </div>
+        <p class="proyecto-meta">La Mojonera, 2026</p>
+        <h3>Implantación de una fábrica de cable de cobre</h3>
+        <p>Dónde y cómo implantar en la provincia una planta de cable de cobre para alumbrado público con 20 trabajadores. Comparamos los municipios con criterios ponderados, elegimos una parcela en el polígono Primores y diseñamos la fábrica.</p>
+        <ul>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Elección de municipio y parcela, con análisis de sensibilidad</li>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Nave de 2.975 m², con la distribución en planta ordenada por el flujo de materiales</li>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Planos de planta, sección y alzado, e inversión estimada</li>
+        </ul>
+        <p class="proyecto-estado">Entregado en diciembre de 2026</p>
+      </article>
+
+      <article class="card reveal">
         <div class="card-media">
-          <img src="img/proyecto-taller.jpg" alt="Modelo 3D de la nave con el taller implantado: elevadores de vehículos, pilares y altillo de oficina"width="1200" height="675" loading="lazy" decoding="async">
+          <img src="img/proyecto-taller.jpg" alt="Modelo 3D de la nave con el taller implantado: elevadores de vehículos, pilares y altillo de oficina" width="1200" height="675" loading="lazy" decoding="async">
         </div>
         <p class="proyecto-meta">Adra, 2026</p>
         <h3>Proyecto técnico de un taller mecánico en el puerto</h3>
@@ -1854,6 +1749,36 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
           <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Plano propio del muro</li>
         </ul>
         <p class="proyecto-estado">Presentado en noviembre de 2026</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media proyecto-plano">
+          <img src="img/proyecto-centro-fp.jpg" alt="Plano de la planta primera del centro: aulas polivalentes, laboratorio agrario, atrio circular, escalera protegida y aseos" width="1200" height="675" loading="lazy" decoding="async">
+        </div>
+        <p class="proyecto-meta">El Ejido, 2026</p>
+        <h3>Adecuación de un edificio comercial a centro de FP</h3>
+        <p>Proyecto técnico para convertir un edificio comercial en un centro privado de formación profesional: reparto de aulas, talleres y laboratorios en cada planta y cumplimiento del Código Técnico de la Edificación.</p>
+        <ul>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Memoria con anexos de incendios, accesibilidad, ruido, salubridad y energía</li>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> 41 planos de instalaciones: incendios, electricidad, climatización y fontanería</li>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Modelo financiero de la inversión</li>
+        </ul>
+        <p class="proyecto-estado">En curso</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="img/proyecto-placas.svg" alt="Esquema de la vivienda en sección, con las placas inclinadas sobre la cubierta, la terraza de panel sándwich y las cargas de peso y viento" width="1200" height="675" loading="lazy" decoding="async">
+        </div>
+        <p class="proyecto-meta">Almería, 2026</p>
+        <h3>Placas solares de autoconsumo en una vivienda</h3>
+        <p>Documentación técnica para legalizar ante el Ayuntamiento una instalación de autoconsumo en la cubierta de una vivienda, por declaración responsable.</p>
+        <ul>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Comprobación de que la cubierta y la terraza de panel sándwich aguantan el peso de las placas y el viento</li>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Memoria, planos, presupuesto, seguridad y residuos, firmados</li>
+          <li><svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"/></svg> Declaración responsable lista para presentar</li>
+        </ul>
+        <p class="proyecto-estado">Entregado en octubre de 2026</p>
       </article>
 
     </div>
@@ -1897,83 +1822,9 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
 </section>
 
 <!-- ===================================================================
-     I+D · ENTOMIRA, línea de investigación propia (NO es producto, no se vende).
-     Nombrada desde el 03/10/2026, por decisión de Antonio. Sin cifras de precisión
-     ni «validado en campo»: ver Contexto_Obsidian/Viabilidad_ENTOMIRA.md
-==================================================================== -->
-<section class="section" id="investigacion">
-  <div class="wrap">
-
-    <div class="id-grid">
-
-      <div class="id-texto reveal reveal-izq">
-        <span class="kicker">Investigación propia: ENTOMIRA</span>
-        <h2>ENTOMIRA: visión artificial contra las plagas del invernadero</h2>
-        <p>Aparte de los encargos, mantenemos una investigación propia en marcha. La actual es <strong>ENTOMIRA</strong>, un sistema de visión artificial para el control de plagas en cultivo protegido: un nodo autónomo diseñado para fotografiar la trampa, analizar la imagen y avisar de lo que ha entrado.</p>
-        <p>Todavía no es un producto a la venta. Es el banco de pruebas donde medimos hasta dónde llega cada técnica antes de proponérsela a un cliente, y de donde salen las respuestas incómodas: qué precisión se sostiene fuera del laboratorio, qué aguanta un verano de invernadero y qué cuesta de verdad mantener un equipo funcionando en campo.</p>
-        <a class="mas" href="https://entomira.com/" target="_blank" rel="noopener">Ver ENTOMIRA<span class="sr"> en entomira.com (se abre en una pestaña nueva)</span></a>
-        <a class="card-cta" href="#contacto">Plantear un proyecto de este tipo</a>
-      </div>
-
-      <div class="id-col reveal reveal-der">
-
-        <!-- Carrusel: sin JS se desliza a mano (scroll-snap); el JS solo añade botones y contador.
-             Sin autoplay: el movimiento va por interacción. -->
-        <div class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Imágenes de ENTOMIRA">
-          <div class="carrusel-pista" tabindex="0">
-            <!-- La imagen del invernadero es una RECREACIÓN, no una instalación real:
-                 ENTOMIRA no se ha probado todavía en campo. No quitar «Recreación» del pie. -->
-            <figure class="id-lamina carrusel-diapo invernadero">
-              <img src="img/entomira-invernadero.webp" alt="Recreación de ENTOMIRA colgada de un poste en un invernadero de tomate, con la placa adhesiva amarilla junto a la carcasa blanca y el panel solar en la tapa" width="1145" height="1374" loading="lazy" decoding="async">
-              <figcaption>Recreación: así se instalaría en un invernadero.</figcaption>
-            </figure>
-            <figure class="id-lamina carrusel-diapo">
-              <img src="img/entomira-deteccion.webp" alt="Placa adhesiva amarilla con los insectos detectados por el modelo, cada uno enmarcado con su clase" width="1238" height="1100" loading="lazy" decoding="async">
-              <figcaption>Detecciones del modelo sobre una placa adhesiva real.</figcaption>
-            </figure>
-          </div>
-          <div class="carrusel-controles">
-            <button type="button" class="carrusel-btn" data-dir="-1" aria-label="Imagen anterior"></button>
-            <span class="carrusel-cuenta" aria-live="polite">1 / 2</span>
-            <button type="button" class="carrusel-btn" data-dir="1" aria-label="Imagen siguiente"></button>
-          </div>
-        </div>
-
-        <div class="ficha">
-        <dl class="ficha-datos">
-          <div class="ficha-fila">
-            <dt>Visión artificial</dt>
-            <dd>Detector propio de tres clases sobre la placa adhesiva: mosca blanca, <em>Macrolophus pygmaeus</em> y <em>Nesidiocoris tenuis</em></dd>
-          </div>
-          <div class="ficha-fila">
-            <dt>Electrónica</dt>
-            <dd>Módulo embebido comercial integrado, con conectividad celular y sensórica ambiental</dd>
-          </div>
-          <div class="ficha-fila">
-            <dt>Fabricación</dt>
-            <dd>Carcasa de diseño propio impresa en 3D, por la versión veintiuna</dd>
-          </div>
-          <div class="ficha-fila">
-            <dt>Software</dt>
-            <dd>Servidor propio, API y procesado de imagen de punta a punta</dd>
-          </div>
-          <div class="ficha-fila estado">
-            <dt>Estado</dt>
-            <dd>Prototipo funcional validado en laboratorio, en fase de validación en campo</dd>
-          </div>
-          </dl>
-        </div>
-
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===================================================================
      SOBRE NOSOTROS
 ==================================================================== -->
-<section class="section alt" id="nosotros">
+<section class="section" id="nosotros">
   <div class="wrap">
     <div class="about-grid">
 
@@ -2342,48 +2193,6 @@ if (!quieto){
   }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
   pares.forEach(x => ioMenu.observe(x.sec));
 })();
-
-/* ============================================================
-   CARRUSEL de ENTOMIRA · flechas y contador
-   ------------------------------------------------------------
-   Sin este script la tira se desliza igual a mano. No avanza
-   nunca solo: el movimiento va por interacción.
-   ============================================================ */
-document.querySelectorAll('.carrusel').forEach(car => {
-  const pista = car.querySelector('.carrusel-pista');
-  const diapos = [...pista.children];
-  const cuenta = car.querySelector('.carrusel-cuenta');
-  const [ant, sig] = car.querySelectorAll('.carrusel-btn');
-  // El índice se guarda aparte: durante el desplazamiento suave scrollLeft aún no ha llegado,
-  // y deducirlo de ahí hacía que dos clics seguidos avanzaran solo una imagen.
-  let idx = 0;
-  const pinta = () => {
-    cuenta.textContent = `${idx + 1} / ${diapos.length}`;
-    ant.disabled = idx <= 0;
-    sig.disabled = idx >= diapos.length - 1;
-  };
-  const ir = i => {
-    idx = Math.max(0, Math.min(diapos.length - 1, i));
-    pista.scrollTo({ left: idx * pista.clientWidth });
-    pinta();
-  };
-  car.querySelectorAll('.carrusel-btn').forEach(b =>
-    b.addEventListener('click', () => ir(idx + Number(b.dataset.dir))));
-  pista.addEventListener('keydown', ev => {
-    if (ev.key === 'ArrowRight') { ev.preventDefault(); ir(idx + 1); }
-    if (ev.key === 'ArrowLeft')  { ev.preventDefault(); ir(idx - 1); }
-  });
-  // Al deslizar con el dedo: el índice se recalcula cuando el desplazamiento se detiene
-  const sincroniza = () => { idx = Math.round(pista.scrollLeft / pista.clientWidth); pinta(); };
-  pista.addEventListener('scrollend', sincroniza);
-  let t; pista.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sincroniza, 150); });
-  // Al cambiar el ancho (girar el móvil, redimensionar), la imagen actual vuelve a su sitio
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(() => pista.scrollTo({ left: idx * pista.clientWidth, behavior: 'instant' })).observe(pista);
-  }
-  car.classList.add('con-js');
-  pinta();
-});
 
 /* ============================================================
    FORMULARIO · envío a Formspree

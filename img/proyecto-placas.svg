@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <!-- Esquema dibujado (no es una foto): sección de la vivienda con la terraza
+       de panel sándwich, las placas inclinadas y las cargas que se comprobaron
+       (peso propio y viento). Proyecto de placas solares, Almería 2026. -->
+  <rect width="1200" height="675" fill="#16284A"/>
+  <g stroke="#2BB4D0" stroke-opacity=".12" stroke-width="1">
+    <path d="M0 75H1200M0 150H1200M0 225H1200M0 300H1200M0 375H1200M0 450H1200M0 525H1200M0 600H1200"/>
+    <path d="M75 0V675M150 0V675M225 0V675M300 0V675M375 0V675M450 0V675M525 0V675M600 0V675M675 0V675M750 0V675M825 0V675M900 0V675M975 0V675M1050 0V675M1125 0V675"/>
+  </g>
+  <g fill="none" stroke="#E8EEF5" stroke-width="3" stroke-linejoin="miter">
+    <!-- terreno -->
+    <path d="M110 590H1090"/>
+    <!-- vivienda: muros y forjado de cubierta -->
+    <path d="M190 590V330H640V590"/>
+    <path d="M180 330H650" stroke-width="6"/>
+    <!-- terraza cubierta con panel sándwich, apoyada en pilares -->
+    <path d="M640 380L1010 400" stroke-width="7"/>
+    <path d="M1000 400V590M820 390V590"/>
+    <!-- huecos -->
+    <path d="M260 420h80v90h-80zM470 420h80v170"/>
+  </g>
+  <!-- placas inclinadas sobre la cubierta -->
+  <g fill="#0C93B1" fill-opacity=".35" stroke="#2BB4D0" stroke-width="3">
+    <path d="M230 318L330 246L345 258L245 330Z"/>
+    <path d="M360 318L460 246L475 258L375 330Z"/>
+    <path d="M490 318L590 246L605 258L505 330Z"/>
+  </g>
+  <g stroke="#2BB4D0" stroke-width="2.5">
+    <path d="M300 283V330M430 283V330M560 283V330"/>
+  </g>
+  <!-- cargas: peso propio -->
+  <g stroke="#E8EEF5" stroke-width="2.5" fill="#E8EEF5">
+    <path d="M287 150V215"/><path d="M279 205L287 222L295 205Z"/>
+    <path d="M417 150V215"/><path d="M409 205L417 222L425 205Z"/>
+    <path d="M547 150V215"/><path d="M539 205L547 222L555 205Z"/>
+  </g>
+  <!-- cargas: viento -->
+  <g stroke="#2BB4D0" stroke-width="2.5" fill="none" stroke-dasharray="10 8">
+    <path d="M760 190H880"/><path d="M760 235H900"/><path d="M760 280H870"/>
+  </g>
+  <g fill="#2BB4D0">
+    <path d="M740 182L758 190L740 198Z" transform="rotate(180 749 190)"/>
+    <path d="M740 227L758 235L740 243Z" transform="rotate(180 749 235)"/>
+    <path d="M740 272L758 280L740 288Z" transform="rotate(180 749 280)"/>
+  </g>
+  <!-- cota de la terraza -->
+  <g stroke="#E8EEF5" stroke-opacity=".6" stroke-width="1.5">
+    <path d="M640 630H1010M640 620V640M1010 620V640"/>
+  </g>
+</svg>
