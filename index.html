@@ -841,6 +841,8 @@ img{ max-width:100%; height:auto; }
    LEGALIZACIONES, LICENCIAS Y ESTRUCTURAS · reutiliza la caja de
    .vehiculos, pero en tres columnas en vez de texto + «Cómo funciona».
    ================================================================= */
+/* Reformas de vehículos va la primera, justo bajo el titular de Servicios (10/12/2026) */
+.section-head + .vehiculos{ margin-top:0; margin-bottom:clamp(2.5rem,4vw,3.5rem); }
 .vehiculos.tramites{ display:block; }
 .tramites > p{ max-width:46rem; }
 .tramites-grid{
@@ -1430,7 +1432,7 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
 <!-- ===================================================================
      PROYECTOS
 ==================================================================== -->
-<section class="section alt" id="proyectos">
+<section class="section" id="proyectos">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="kicker">Proyectos</span>
@@ -1534,58 +1536,6 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
 </section>
 
 <!-- ===================================================================
-     EL RETO · se nombra el problema antes de hablar de nosotros
-==================================================================== -->
-<section class="reto" id="reto">
-  <div class="wrap">
-    <div class="reto-grid">
-
-      <div class="reveal">
-        <span class="kicker">El problema de fondo</span>
-        <h2>Un proyecto, tres proveedores y nadie que lo firme entero</h2>
-        <p class="entradilla">Casi ningún proyecto industrial es solo mecánico o solo eléctrico. Y en cuanto hay que tocar dos disciplinas, empieza el baile.</p>
-      </div>
-
-      <div class="problemas reveal reveal-der">
-        <article class="problema">
-          <span class="marca" aria-hidden="true">01</span>
-          <div>
-            <h3>Cada disciplina, un proveedor distinto</h3>
-            <p>El que calcula la estructura no habla con el que monta el cuadro, y el de la electrónica llega cuando ya no se puede cambiar nada.</p>
-          </div>
-        </article>
-        <article class="problema">
-          <span class="marca" aria-hidden="true">02</span>
-          <div>
-            <h3>Los plazos se suman en vez de solaparse</h3>
-            <p>Cada proveedor espera a que termine el anterior. Lo que podría ir en paralelo acaba yendo en fila.</p>
-          </div>
-        </article>
-        <article class="problema">
-          <span class="marca" aria-hidden="true">03</span>
-          <div>
-            <h3>Cuando algo falla, la culpa es del otro</h3>
-            <p>Sin un responsable único del conjunto, cada parte defiende la suya y el problema se queda en tierra de nadie.</p>
-          </div>
-        </article>
-        <article class="problema">
-          <span class="marca" aria-hidden="true">04</span>
-          <div>
-            <h3>Acabas haciendo de coordinador</h3>
-            <p>Traduciendo entre oficios y persiguiendo plazos, que es exactamente el trabajo que habías externalizado.</p>
-          </div>
-        </article>
-      </div>
-
-    </div>
-
-    <div class="reto-giro reveal">
-      <p>Casi nunca es un problema técnico. Es un problema de coordinación — y se resuelve teniendo a una sola persona al otro lado del teléfono.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===================================================================
      SERVICIOS
 ==================================================================== -->
 <section class="section alt" id="servicios">
@@ -1594,6 +1544,36 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
       <span class="kicker">Qué hacemos</span>
       <h2>Tres áreas, un mismo rigor técnico</h2>
       <p>Cubrimos el ciclo completo de un proyecto: de los proyectos e instalaciones industriales al desarrollo electrónico y la fabricación de prototipos.</p>
+    </div>
+
+    <div class="vehiculos reveal">
+      <div class="vehiculos-texto">
+        <h3>Reformas de vehículos y fichas técnicas reducidas</h3>
+        <p>Si has modificado un vehículo, la ITV no te lo pasa sin papeles. Nosotros los redactamos y los firmamos: proyecto técnico, certificado de dirección de obra y la ficha técnica reducida con las características reales del vehículo después de la reforma.</p>
+        <ul class="reformas">
+          <li>Camperización</li>
+          <li>Enganche de remolque</li>
+          <li>Cambio de motor</li>
+          <li>Suspensión y altura</li>
+          <li>Llantas y neumáticos</li>
+          <li>Furgón a mixto</li>
+          <li>Grúas y plataformas</li>
+          <li>Vehículo agrícola</li>
+        </ul>
+        <p class="norma">Documentación según el <strong>Real Decreto 866/2010</strong> y el Manual de Reformas de Vehículos, con <strong>visado colegial</strong> cuando el trámite lo requiere. Cada reforma tiene su tipo y su documentación: te decimos cuál necesita la tuya antes de cobrarte nada.</p>
+        <a class="mas" href="reformas-vehiculos-almeria">Saber más<span class="sr"> sobre reformas de vehículos</span></a>
+      </div>
+
+      <div class="entrega">
+        <h4>Cómo funciona</h4>
+        <ol>
+          <li>Nos mandas la ficha técnica del vehículo y fotos de la reforma.</li>
+          <li>Te decimos qué documentación pide tu caso y cuánto cuesta.</li>
+          <li>Redactamos y firmamos lo que corresponda.</li>
+          <li>Lo presentas en la ITV. Si te ponen pegas, lo defendemos nosotros.</li>
+        </ol>
+        <a class="card-cta" href="#contacto" style="margin-top:1.1rem">Consultar una reforma</a>
+      </div>
     </div>
 
     <div class="services-grid">
@@ -1703,36 +1683,6 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
 
     <div class="vehiculos reveal">
       <div class="vehiculos-texto">
-        <h3>Reformas de vehículos y fichas técnicas reducidas</h3>
-        <p>Si has modificado un vehículo, la ITV no te lo pasa sin papeles. Nosotros los redactamos y los firmamos: proyecto técnico, certificado de dirección de obra y la ficha técnica reducida con las características reales del vehículo después de la reforma.</p>
-        <ul class="reformas">
-          <li>Camperización</li>
-          <li>Enganche de remolque</li>
-          <li>Cambio de motor</li>
-          <li>Suspensión y altura</li>
-          <li>Llantas y neumáticos</li>
-          <li>Furgón a mixto</li>
-          <li>Grúas y plataformas</li>
-          <li>Vehículo agrícola</li>
-        </ul>
-        <p class="norma">Documentación según el <strong>Real Decreto 866/2010</strong> y el Manual de Reformas de Vehículos, con <strong>visado colegial</strong> cuando el trámite lo requiere. Cada reforma tiene su tipo y su documentación: te decimos cuál necesita la tuya antes de cobrarte nada.</p>
-        <a class="mas" href="reformas-vehiculos-almeria">Saber más<span class="sr"> sobre reformas de vehículos</span></a>
-      </div>
-
-      <div class="entrega">
-        <h4>Cómo funciona</h4>
-        <ol>
-          <li>Nos mandas la ficha técnica del vehículo y fotos de la reforma.</li>
-          <li>Te decimos qué documentación pide tu caso y cuánto cuesta.</li>
-          <li>Redactamos y firmamos lo que corresponda.</li>
-          <li>Lo presentas en la ITV. Si te ponen pegas, lo defendemos nosotros.</li>
-        </ol>
-        <a class="card-cta" href="#contacto" style="margin-top:1.1rem">Consultar una reforma</a>
-      </div>
-    </div>
-
-    <div class="vehiculos reveal">
-      <div class="vehiculos-texto">
         <h3>Certificación energética de viviendas y locales</h3>
         <p>Para vender o alquilar un inmueble hace falta el certificado de eficiencia energética, y sin él la operación no se puede firmar. Lo hacemos completo: visita al inmueble, cálculo, etiqueta y registro en la Junta de Andalucía.</p>
         <ul class="reformas">
@@ -1759,6 +1709,58 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- ===================================================================
+     EL RETO · se nombra el problema antes de hablar de nosotros
+==================================================================== -->
+<section class="reto" id="reto">
+  <div class="wrap">
+    <div class="reto-grid">
+
+      <div class="reveal">
+        <span class="kicker">El problema de fondo</span>
+        <h2>Un proyecto, tres proveedores y nadie que lo firme entero</h2>
+        <p class="entradilla">Casi ningún proyecto industrial es solo mecánico o solo eléctrico. Y en cuanto hay que tocar dos disciplinas, empieza el baile.</p>
+      </div>
+
+      <div class="problemas reveal reveal-der">
+        <article class="problema">
+          <span class="marca" aria-hidden="true">01</span>
+          <div>
+            <h3>Cada disciplina, un proveedor distinto</h3>
+            <p>El que calcula la estructura no habla con el que monta el cuadro, y el de la electrónica llega cuando ya no se puede cambiar nada.</p>
+          </div>
+        </article>
+        <article class="problema">
+          <span class="marca" aria-hidden="true">02</span>
+          <div>
+            <h3>Los plazos se suman en vez de solaparse</h3>
+            <p>Cada proveedor espera a que termine el anterior. Lo que podría ir en paralelo acaba yendo en fila.</p>
+          </div>
+        </article>
+        <article class="problema">
+          <span class="marca" aria-hidden="true">03</span>
+          <div>
+            <h3>Cuando algo falla, la culpa es del otro</h3>
+            <p>Sin un responsable único del conjunto, cada parte defiende la suya y el problema se queda en tierra de nadie.</p>
+          </div>
+        </article>
+        <article class="problema">
+          <span class="marca" aria-hidden="true">04</span>
+          <div>
+            <h3>Acabas haciendo de coordinador</h3>
+            <p>Traduciendo entre oficios y persiguiendo plazos, que es exactamente el trabajo que habías externalizado.</p>
+          </div>
+        </article>
+      </div>
+
+    </div>
+
+    <div class="reto-giro reveal">
+      <p>Casi nunca es un problema técnico. Es un problema de coordinación — y se resuelve teniendo a una sola persona al otro lado del teléfono.</p>
+    </div>
   </div>
 </section>
 
