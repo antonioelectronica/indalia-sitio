@@ -171,7 +171,7 @@ h1,h2,h3,h4{ font-family:'Fraunces', Georgia, serif; font-weight:500; letter-spa
 /* check de la lista de valores */
 .value-list .fa-svg{ width:.95em; height:.95em; }
 /* viñetas de servicios (círculo pequeño) */
-.card ul li .fa-svg{ width:.55em; height:.55em; }
+.card ul li .fa-svg{ width:.55em; height:.55em; margin-top:calc((1.7em - .55em)/2); }
 /* icono grande de cabecera de tarjeta de servicio */
 .card-icon .fa-svg{ width:1.7rem; height:1.7rem; }
 /* num tarjeta fundador / icono */
@@ -680,7 +680,7 @@ img{ max-width:100%; height:auto; }
 .card h3{ font-size:1.4rem; font-weight:600; margin-bottom:.9rem; line-height:1.25; }
 .card > p{ color:var(--slate-soft); font-size:.96rem; margin-bottom:1.5rem; }
 .card ul{ display:grid; gap:.8rem; }
-.card ul li{ display:flex; gap:.7rem; align-items:flex-start; font-size:.93rem; color:var(--slate); }
+.card ul li{ display:flex; gap:.7rem; align-items:flex-start; font-size:.93rem; line-height:1.7; color:var(--slate); }
 .card ul li i{ color:var(--steel); margin-top:.4rem; font-size:.6rem; flex-shrink:0; }
 .card-cta{
   display:inline-flex; align-items:center; gap:.45rem;
@@ -729,17 +729,18 @@ img{ max-width:100%; height:auto; }
 /* =================================================================
    PROYECTOS · reutiliza .services-grid y .card; solo añade la línea de lugar y el estado.
    ================================================================= */
-.proyecto-meta{
+.card > .proyecto-meta{
   font-size:.74rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
   color:var(--cian-txt); margin-bottom:.6rem;
 }
-.proyecto-estado{
-  margin-top:auto; padding-top:1.5rem;
-  font-size:.88rem; font-weight:600; color:var(--navy);
+.card > .proyecto-estado{
+  display:flex; align-items:flex-start; gap:.55rem;
+  margin-top:auto; margin-bottom:0; padding-top:1.5rem;
+  font-size:.88rem; line-height:1.7; font-weight:600; color:var(--navy);
 }
 .proyecto-estado::before{
-  content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
-  background:var(--cian); margin-right:.55rem; vertical-align:.09em;
+  content:""; width:7px; height:7px; flex-shrink:0; border-radius:50%;
+  background:var(--cian); margin-top:calc((1.7em - 7px)/2);
 }
 .proyecto-estado + .card-cta{ margin-top:.4rem; padding-top:.4rem; }
 /* Tarjeta con plano en vez de foto: fondo blanco y sin recorte, para que se vea entero */
@@ -1724,8 +1725,8 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
       </article>
 
       <article class="card reveal">
-        <div class="card-media">
-          <img src="img/proyecto-taller.jpg" alt="Modelo 3D de la nave con el taller implantado: elevadores de vehículos, pilares y altillo de oficina" width="1200" height="675" loading="lazy" decoding="async">
+        <div class="card-media proyecto-plano">
+          <img src="img/proyecto-taller-plano.jpg" alt="Plano de planta baja del taller: tres elevadores de vehículos, pasillo central, zona de motores marinos, vestuario, recepción y almacén de residuos, con sus cotas" width="1200" height="675" loading="lazy" decoding="async">
         </div>
         <p class="proyecto-meta">Adra, 2026</p>
         <h3>Proyecto técnico de un taller mecánico en el puerto</h3>
