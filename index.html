@@ -1031,6 +1031,22 @@ html:not(.anim) .paso:first-child::before{ background:var(--cian); border-color:
   box-shadow:0 0 0 3px rgba(22,40,74,.07);
 }
 .form-card .btn-primary{ width:100%; justify-content:center; margin-top:.4rem; }
+/* enlace para subir fotos y vídeos (OneDrive) */
+.form-adjuntos{
+  display:flex; gap:.8rem; align-items:flex-start;
+  margin:-.2rem 0 1.3rem; padding:1rem 1.1rem;
+  background:var(--paper-2); border:1px dashed var(--steel); border-radius:var(--radio);
+  font-size:.88rem; line-height:1.55; color:var(--slate);
+}
+.form-adjuntos > .fa-svg{ width:1.05em; height:1.05em; margin-top:.2rem; flex-shrink:0; color:var(--steel); }
+.form-adjuntos strong{ display:block; color:var(--navy); }
+.form-adjuntos span{ display:block; color:var(--slate-soft); }
+.form-adjuntos a{
+  display:inline-block; margin-top:.5rem; font-weight:600; color:var(--navy);
+  text-decoration:underline; text-decoration-color:var(--cian); text-underline-offset:3px;
+}
+.form-adjuntos a::after{ content:" →"; }
+.form-adjuntos a:hover{ color:#0B6F85; }
 .noscript-aviso{
   background:var(--paper-3); border:1px solid var(--line);
   border-left:3px solid var(--cian);
@@ -1981,6 +1997,17 @@ nav ul.menu a.activo::after{ transform:scaleX(1); background:var(--cian); }
         <div class="field">
           <label for="mensaje">Mensaje</label>
           <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos brevemente tu proyecto…"></textarea>
+        </div>
+        <!-- Fotos y vídeos: el plan gratuito de Formspree no admite adjuntos, así que
+             se suben a una carpeta de solicitud de archivos de OneDrive (10/12/2026).
+             Es un enlace normal: funciona sin JavaScript. -->
+        <div class="form-adjuntos">
+          <svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M364.2 83.8c-24.4-24.4-64-24.4-88.4 0l-184 184c-42.1 42.1-42.1 110.3 0 152.4s110.3 42.1 152.4 0l152-152c10.9-10.9 28.7-10.9 39.6 0s10.9 28.7 0 39.6l-152 152c-64 64-167.6 64-231.6 0s-64-167.6 0-231.6l184-184c46.3-46.3 121.3-46.3 167.6 0s46.3 121.3 0 167.6l-176 176c-28.6 28.6-75 28.6-103.6 0s-28.6-75 0-103.6l144-144c10.9-10.9 28.7-10.9 39.6 0s10.9 28.7 0 39.6l-144 144c-6.7 6.7-6.7 17.7 0 24.4s17.7 6.7 24.4 0l176-176c24.4-24.4 24.4-64 0-88.4z"/></svg>
+          <div>
+            <strong>¿Tienes fotos, vídeos o planos?</strong>
+            <span>Súbelos aquí, aunque pesen mucho. Escribe tu nombre al subirlos para que los relacionemos con tu mensaje.</span>
+            <a href="https://uales-my.sharepoint.com/:f:/g/personal/agf713_inlumine_ual_es/IgDk4wmsDKn7QaZ8vNGlhKr4AU7tqm_A-er0WbXFkxVEnjU" target="_blank" rel="noopener">Subir archivos</a>
+          </div>
         </div>
         <button class="btn btn-primary" id="sendBtn">Enviar solicitud <svg class="fa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M16.1 260.2c-22.6 12.9-20.5 47.3 3.6 57.3L160 376l0 103.3c0 18.1 14.6 32.7 32.7 32.7 9.7 0 18.9-4.3 25.1-11.8l62-74.3 123.9 51.6c18.9 7.9 40.8-4.5 43.9-24.7l64-416c1.9-12.1-3.4-24.3-13.5-31.2s-23.3-7.5-34-1.4l-448 256-.1 0zM424.1 134.3l-153.5 165.2-130.9 28.5 380.4-217.4L424.1 134.3z"/></svg></button>
         <div class="form-success" id="formSuccess">
